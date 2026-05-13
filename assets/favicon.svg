@@ -1,0 +1,47 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="64" y1="64" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#84CC16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- Note Pad -->
+  <rect x="60" y="44" width="136" height="168" rx="20" fill="#F8FAFC"/>
+
+  <!-- Spiral Rings -->
+  <circle cx="88" cy="58" r="8" fill="#94A3B8"/>
+  <circle cx="128" cy="58" r="8" fill="#94A3B8"/>
+  <circle cx="168" cy="58" r="8" fill="#94A3B8"/>
+
+  <!-- Breaking Symbol -->
+  <path d="M88 110H168" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M88 140H148" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+  <path d="M88 170H132" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Stylized Broken B -->
+  <path d="M112 88V184" stroke="url(#accent)" stroke-width="16" stroke-linecap="round"/>
+
+  <path d="M112 92H148C163 92 172 100 172 112C172 124 163 132 148 132H112"
+        stroke="url(#accent)"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <path d="M112 132H154C170 132 180 141 180 156C180 171 170 180 154 180H112"
+        stroke="url(#accent)"
+        stroke-width="16"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Breaking Slash -->
+  <path d="M162 82L98 186" stroke="#22C55E" stroke-width="10" stroke-linecap="round" opacity="0.9"/>
+</svg>

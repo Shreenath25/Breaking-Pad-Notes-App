@@ -1,0 +1,334 @@
+/* ============================================
+   VARIABLES — Design tokens for the entire app
+   Change one value here, it updates everywhere
+   ============================================ */
+:root {
+  /* Colors */
+  --color-bg: #1a1a2e;
+  --color-sidebar: #16213e;
+  --color-surface: #0f3460;
+  --color-border: #2a2a4a;
+  --color-accent: #e94560;
+  --color-text-primary: #eaeaea;
+  --color-text-secondary: #888aaa;
+  --color-text-muted: #555577;
+
+  /* Spacing scale — everything uses multiples of 4px */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Typography */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+  --font-size-sm: 0.8rem;
+  --font-size-base: 0.95rem;
+  --font-size-lg: 1.1rem;
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --header-height: 56px;
+}
+
+/* ============================================
+   RESET — Removes browser default styles
+   so we start from a clean, predictable base
+   ============================================ */
+*, *::before, *::after {
+  box-sizing: border-box; /* padding/border don't ADD to element size */
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   BASE — Body fills the full viewport
+   overflow:hidden here means the PAGE won't
+   scroll — only individual panels will scroll
+   ============================================ */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  height: 100vh;       /* fill full browser height */
+  overflow: hidden;    /* no page-level scrolling */
+  font-size: var(--font-size-base);
+}
+
+/* ============================================
+   HEADER
+   Flexbox: row direction, space-between pushes
+   title to the left and button to the right
+   ============================================ */
+.app-header {
+  display: flex;
+  align-items: center;              /* vertical center */
+  justify-content: space-between;   /* title ← → button */
+  padding: 0 var(--space-lg);
+  height: var(--header-height);
+  background-color: var(--color-sidebar);
+  border-bottom: 1px solid var(--color-border);
+
+  /* Keeps header above scrolling content */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.5px;
+}
+
+/* ============================================
+   APP SHELL — The two-panel layout
+   Grid splits the space: sidebar | editor
+   height: calc subtracts the header so the
+   shell fills exactly the remaining viewport
+   ============================================ */
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  height: calc(100vh - var(--header-height));
+}
+
+/* ============================================
+   SIDEBAR
+   overflow-y:auto means the NOTE LIST scrolls
+   when there are many notes — not the page
+   ============================================ */
+.sidebar {
+  background-color: var(--color-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column; /* stack search + list vertically */
+  overflow: hidden;       /* sidebar itself doesn't scroll */
+}
+
+.sidebar-search {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0; /* search bar never shrinks when list grows */
+}
+
+.sidebar-search input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.sidebar-search input:focus {
+  border-color: var(--color-accent); /* accent color on focus */
+}
+
+/* The list itself scrolls when it overflows */
+.note-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1; /* takes all remaining sidebar height */
+  padding: var(--space-sm) 0;
+}
+
+/* ============================================
+   NOTE CARDS — Will be injected by JavaScript
+   We write the styles now so they're ready
+   ============================================ */
+.note-card {
+  padding: var(--space-md);
+  cursor: pointer;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+.note-card:hover {
+  background-color: var(--color-bg);
+}
+
+/* Active state — currently selected note */
+.note-card.active {
+  background-color: var(--color-surface);
+  border-left: 3px solid var(--color-accent);
+}
+
+.note-card__title {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+  /* Truncate long titles with ... */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-card__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.note-card__preview {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   EDITOR PANEL
+   ============================================ */
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+/* ============================================
+   EMPTY STATE — shown when no note selected
+   Centered both horizontally and vertically
+   ============================================ */
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  gap: var(--space-md);
+}
+
+.empty-state p {
+  font-size: var(--font-size-lg);
+}
+
+/* ============================================
+   NOTE EDITOR — shown when a note is active
+   ============================================ */
+.note-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-lg);
+  gap: var(--space-md);
+  overflow: hidden;
+}
+
+.editor-toolbar {
+  display: flex;
+  gap: var(--space-sm);
+  flex-shrink: 0;
+}
+
+.note-title-input {
+  font-size: 1.4rem;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+  padding: var(--space-sm) 0;
+  outline: none;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+}
+
+.note-title-input:focus {
+  border-bottom-color: var(--color-accent);
+}
+
+.note-content-input {
+  flex: 1;          /* fills all remaining height */
+  resize: none;     /* no manual resize handle */
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  line-height: 1.7;
+  outline: none;
+  overflow-y: auto;
+}
+
+.preview-panel {
+  flex: 1;
+  overflow-y: auto;
+  line-height: 1.7;
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.btn-tab {
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+.btn-tab.active {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+/* ============================================
+   SCROLLBAR STYLING — makes scrollbars subtle
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 2px;
+}
+
+.empty-message {
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.note-content-input + .preview-panel code {
+  background: var(--color-surface);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+[hidden] {
+  display: none !important;
+}
