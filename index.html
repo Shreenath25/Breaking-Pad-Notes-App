@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breaking Pad</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer type="module"></script>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">Breaking Pad</h1>
+    <button class="btn btn-primary" id="btn-new-note">+ New Note</button>
+  </header>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="search-input" placeholder="Search notes..." />
+      </div>
+      <ul class="note-list" id="note-list">
+        <!-- Note cards injected here by JavaScript -->
+      </ul>
+    </aside>
+
+    <main class="editor-panel">
+
+      <div class="empty-state" id="empty-state">
+        <p>Select a note or create one</p>
+      </div>
+
+      <section class="note-editor" id="note-editor" hidden>
+        <div class="editor-toolbar">
+          <button class="btn btn-tab" id="btn-edit">Edit</button>
+          <button class="btn btn-tab" id="btn-preview">Preview</button>
+        </div>
+        <input
+          type="text"
+          class="note-title-input"
+          id="note-title"
+          placeholder="Note title..."
+        />
+        <textarea
+          class="note-content-input"
+          id="note-content"
+          placeholder="Start writing..."
+        ></textarea>
+        <div class="preview-panel" id="preview-panel" hidden></div>
+      </section>
+
+    </main>
+
+  </div>
+</body>
+</html>
